@@ -8,9 +8,25 @@
     <meta name="author" content="Rin9">
 
     <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/boot.css">
     <link rel="icon" id="faviconLink" href="img/profile.jpg">
+    <script>document.documentElement.classList.add('booting');</script>
 </head>
 <body>
+    <div class="boot-screen" id="bootScreen" role="dialog" aria-modal="true" aria-label="网站启动动画">
+        <div class="boot-noise" aria-hidden="true"></div>
+        <div class="boot-terminal">
+            <div class="boot-bar"><span class="boot-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>rin9@web — terminal</span><span>01 / 01</span></div>
+            <div class="boot-content">
+                <div class="boot-mark">RIN<span>9</span><small>PERSONAL SPACE / SYSTEM BOOT</small></div>
+                <div class="boot-log" id="bootLog" aria-hidden="true"></div>
+                <div class="boot-command"><span id="bootPrompt">rin9@web:~$</span><span id="bootCommand"></span><i class="boot-cursor" aria-hidden="true"></i></div>
+            </div>
+            <div class="boot-footer"><span id="bootStatus" role="status">正在启动终端…</span><span id="bootPercent">00%</span></div>
+            <div class="boot-progress"><i id="bootProgress"></i></div>
+        </div>
+        <button class="boot-skip" id="bootSkip" type="button">跳过启动动画 <span>↗</span></button>
+    </div>
 
     <!-- ============ 顶部导航（外壳，切主题不变） ============ -->
     <nav class="nav">
@@ -91,6 +107,7 @@
     <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
 
     <!-- 数据 → 外壳 → 播放器 -->
+    <script src="js/core/boot.js"></script>
     <script src="js/data.js"></script>
     <script src="js/core/shell.js"></script>
     <script src="js/core/player.js"></script>

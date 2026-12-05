@@ -8,26 +8,58 @@ html[data-skin="souls"] .to-top { display: none; }
     color: #eee8db; background: radial-gradient(ellipse at 50% 50%, #26312e 0, #131d21 44%, #080d13 100%); isolation: isolate; }
 .souls::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .32;
     background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.19) 4px 5px); }
-.souls-vignette { position: absolute; inset: 0; z-index: 3; pointer-events: none; box-shadow: inset 0 0 160px 45px #05080c; }
+.souls-vignette { position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 66%, transparent 18%, rgba(7,10,14,.24) 66%, rgba(4,7,11,.58) 100%);
+    box-shadow: inset 0 0 120px 20px #05080c; }
 .souls-head { position: absolute; top: 23px; left: 50%; transform: translateX(-50%); z-index: 6; text-align: center; width: min(90%, 500px); pointer-events: none; text-shadow: 0 3px 20px #000; }
 .souls-kicker { color: var(--fire); letter-spacing: .32em; font-size: 10px; }
 .souls-head h1 { font-family: Georgia, "Songti SC", serif; font-size: clamp(29px, 4vw, 47px); letter-spacing: .3em; font-weight: 500; margin: 2px 0; }
 .souls-head p { color: #b9b5a9; font-size: 12px; letter-spacing: .12em; }
 .souls-stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
-.souls-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; }
-.souls-stage canvas:active { cursor: grabbing; }
+.souls-stage canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
 .souls-loading { position: absolute; top: 48%; left: 50%; transform: translate(-50%,-50%); color: #e5c497; letter-spacing: .2em; z-index: 2; text-align: center; }
-.souls-label { position: absolute; z-index: 3; transform: translate(-50%,-50%); border: 1px solid rgba(237,190,130,.5); background: rgba(10,14,17,.8); color: #f4dfbb; padding: 5px 12px; font: 12px Georgia,"Songti SC",serif; letter-spacing: .1em; white-space: nowrap; cursor: pointer; box-shadow: 0 0 18px #0008; }
-.souls-label:hover, .souls-label.near { background: rgba(91,67,41,.88); border-color: #eeb978; }
+.souls-label { position: absolute; z-index: 3; transform: translate(-50%,-50%); border: 1px solid rgba(237,190,130,.45); border-radius: 2px;
+    background: linear-gradient(120deg,rgba(21,25,26,.93),rgba(55,43,30,.85)); color: #f4dfbb; padding: 6px 14px;
+    font: 12px Georgia,"Songti SC",serif; letter-spacing: .13em; white-space: nowrap; cursor: pointer; box-shadow: 0 0 18px #0008, inset 0 1px 0 #ffffff18; }
+.souls-label:hover, .souls-label.near { background: rgba(91,67,41,.94); border-color: #eeb978; box-shadow: 0 0 23px #eeb97855; }
+.souls-label.sealed { opacity: .62; border-color: #7c7770; }.souls-label.sealed::after { content: " 🔒"; }
 .souls-label[hidden] { display: none; }
-.souls-hud { position: absolute; z-index: 5; top: 28px; left: 26px; width: 175px; font-size: 12px; color: #ddd4be; text-shadow: 0 2px 5px #000; }
+.souls-hud { position: absolute; z-index: 5; top: 28px; left: 26px; width: 175px; font-size: 12px; color: #ddd4be; text-shadow: 0 2px 5px #000;
+    padding: 10px 12px; border-left: 2px solid #b99461; background: linear-gradient(90deg,#10191ec9,transparent); }
 .souls-hp-label { display: block; letter-spacing: .15em; }.souls-hp { height: 7px; margin: 5px 0 8px; border: 1px solid #68564a; background: #251b19; }
 .souls-hp i { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #7e3027, #c75341); }.souls-place { color: var(--fire); }
-.souls-prompt { position: absolute; z-index: 5; bottom: 95px; left: 50%; transform: translateX(-50%); min-width: 260px; padding: 9px 18px; border: 1px solid rgba(238,185,120,.3); background: rgba(9,12,15,.8); text-align: center; font-size: 12px; letter-spacing: .08em; }
+.souls-stamina { height: 5px; margin: -2px 0 9px; background: #1d2923; border: 1px solid #50644b; }
+.souls-stamina i { display: block; width: 100%; height: 100%; background: linear-gradient(90deg,#6d8e5d,#b5d28a); }
+.souls-target { position: absolute; z-index: 5; top: 115px; left: 50%; transform: translateX(-50%); width: 180px; text-align: center; font-size: 12px; color: #d5c6ac; text-shadow: 0 2px 5px #000; }
+.souls-target[hidden] { display: none; }.souls-target div { margin-top: 6px; height: 5px; border: 1px solid #876657; background: #271b19; }
+.souls-target i { display: block; height: 100%; width: 100%; background: #bc604f; }
+.souls-event { position: absolute; z-index: 15; left: 50%; top: 32%; transform: translateX(-50%); width: min(90vw, 480px); text-align: center;
+    padding: 27px 30px; background: linear-gradient(90deg,transparent,rgba(13,16,19,.94) 13% 87%,transparent); border-block: 1px solid #a8895a;
+    box-shadow: 0 20px 65px #000b; pointer-events: none; }
+.souls-event[hidden], .souls-archive-btn[hidden] { display: none; }
+.souls-event strong { display: block; color: #e4c58d; font: 30px Georgia,"Songti SC",serif; letter-spacing: .25em; }
+.souls-event span { display: block; margin-top: 10px; color: #c9c1b2; font-size: 12px; }
+.souls-event button, .souls-sealed button, .souls-archive-btn { pointer-events: auto; margin-top: 18px; padding: 8px 18px; border: 1px solid #bb9766; background: #28261f; color: #e9d2ab; cursor: pointer; font: inherit; }
+.souls-archive-btn { position: absolute; z-index: 6; bottom: 148px; left: 50%; transform: translateX(-50%); box-shadow: 0 0 25px #e4b26a55; }
+.souls-hurt::after { content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none; background: radial-gradient(ellipse,transparent 40%,rgba(160,22,17,.5)); }
+.souls-parry::after { content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none; background: radial-gradient(circle at 50% 55%,rgba(255,235,170,.6),rgba(235,170,75,.22) 22%,transparent 55%); animation: souls-parry-flash .36s ease-out forwards; }
+@keyframes souls-parry-flash { to { opacity: 0; transform: scale(1.12); } }
+.souls-sealed { padding: 22px 10px; text-align: center; }.souls-sealed p + p { margin-top: 14px; }
+.souls-archive-section { margin: 26px 0 36px; }.souls-archive-section > h3 { color: #e4c58d; border-bottom: 1px solid #6a5640; padding-bottom: 8px; margin-bottom: 8px; }
+.souls-prompt { position: absolute; z-index: 5; bottom: 95px; left: 50%; transform: translateX(-50%); min-width: 260px; padding: 10px 20px; border: 1px solid rgba(238,185,120,.35);
+    background: linear-gradient(90deg,rgba(9,12,15,.72),rgba(27,24,20,.9),rgba(9,12,15,.72)); text-align: center; font-size: 12px; letter-spacing: .1em; box-shadow: 0 8px 30px #0007; }
+.souls-interact { position: absolute; z-index: 6; bottom: 145px; left: 50%; transform: translateX(-50%); padding: 8px 18px;
+    border: 1px solid #8fd9c7; background: #173b3ad9; color: #daf9ec; font: inherit; font-size: 12px; cursor: pointer; box-shadow: 0 0 25px #68ddbf55; }
+.souls-interact[hidden] { display: none; }
+.souls-controls { position: absolute; z-index: 5; bottom: 48px; left: 0; width: 100%; text-align: center; color: #c1b8a7; font-size: 11px; text-shadow: 0 2px 7px #000; pointer-events: none; }
 .souls-help { position: absolute; z-index: 5; bottom: 54px; width: 100%; text-align: center; color: #b4ae9f; font-size: 11px; text-shadow: 0 2px 4px #000; }
 .souls-map { position: absolute; z-index: 5; right: 18px; top: 20px; display: grid; gap: 5px; }
+.souls-route { min-width: 145px; padding: 12px 16px; color: #e4cfab; background: linear-gradient(120deg,#10171bdc,#232720c9);
+    border: 1px solid #9a815a77; text-align: center; font: 13px/1.8 Georgia,"Songti SC",serif; letter-spacing: .13em; box-shadow: 0 8px 25px #0008; }
+.souls-route span { color: #a69d89; font-size: 11px; }
 .souls-map button { border: 1px solid rgba(230,190,140,.17); background: rgba(10,14,17,.65); color: #d9cfbb; padding: 5px 10px; min-width: 108px; text-align: left; font: inherit; font-size: 11px; cursor: pointer; }
 .souls-map button:hover { border-color: var(--fire); color: #fff; }.souls-map button span { margin-left: 7px; }
+.souls-map button.sealed { opacity: .56; }.souls-map button.sealed::after { content: " 🔒"; }
 .souls-panel { position: absolute; z-index: 12; right: 0; top: 0; height: 100%; width: min(510px, 100%); padding: 58px 32px 40px; overflow-y: auto; background: linear-gradient(120deg, rgba(17,21,24,.98), rgba(10,13,17,.98)); border-left: 1px solid rgba(238,185,120,.3); box-shadow: -30px 0 90px #000a; transform: translateX(105%); transition: transform .35s ease; visibility: hidden; }
 .souls-panel.open { transform: translateX(0); visibility: visible; }.souls-close { position: absolute; top: 13px; right: 20px; border: 0; background: none; color: var(--fire); font-size: 33px; cursor: pointer; }
 .souls-panel-title { text-align: center; border-bottom: 1px solid rgba(238,185,120,.24); padding-bottom: 22px; margin-bottom: 23px; }
@@ -43,6 +75,6 @@ html[data-skin="souls"] .to-top { display: none; }
 @keyframes souls-ember { to { transform: translateY(-15px); opacity: .4; } } @keyframes souls-step { to { translate: 0 -3px; } }
 @media (max-width: 700px) { .souls-head { top: 15px; }.souls-head h1 { font-size: 27px; }.souls-head p { display: none; }.souls-hud { top: 83px; left: 14px; width: 115px; }
     .souls-map { top: 90px; right: 10px; grid-template-columns: repeat(2, 1fr); gap: 3px; }.souls-map button { min-width: 0; padding: 5px; font-size: 14px; text-align: center; }.souls-map button span { display: none; }
-    .souls-pad { display: block; }.souls-prompt { bottom: 72px; min-width: 200px; }.souls-help { bottom: 25px; right: 12px; width: 160px; text-align: right; font-size: 10px; }
+    .souls-pad { display: block; }.souls-pad > button { width: 72px; margin-top: 6px; }.souls-prompt { bottom: 72px; min-width: 200px; }.souls-interact { bottom: 124px; }.souls-controls { display: none; }
     .souls-panel { padding: 54px 19px 30px; }.souls-gallery { gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { .souls-panel { transition: none; } }

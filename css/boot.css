@@ -1,0 +1,21 @@
+/* 全站入口动画，与各主题独立。 */
+html.booting { overflow: hidden; }
+.boot-screen { position: fixed; inset: 0; z-index: 99999; display: none; place-items: center; overflow: hidden; padding: 28px; color: #d5f8d7; background: #070e0d; font: 14px/1.6 Consolas, "Cascadia Code", "Microsoft YaHei", monospace; }
+html.booting .boot-screen { display: grid; }
+.boot-screen::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, #183b2b 0%, #091610 45%, #050908 100%); }
+.boot-noise { position: absolute; inset: 0; opacity: .12; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 2px, #a4eac2 3px, transparent 4px); animation: boot-scan 7s linear infinite; }
+.boot-terminal { position: relative; width: min(820px, 100%); min-height: min(560px, 70vh); display: flex; flex-direction: column; border: 1px solid #4b8d65; border-radius: 12px; background: #07120eea; box-shadow: 0 0 0 1px #163d29, 0 36px 110px #000b, 0 0 90px #27764740; overflow: hidden; }
+.boot-bar { height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 17px; border-bottom: 1px solid #2a5d40; color: #9ac6a5; font-size: 11px; letter-spacing: .08em; background: #0f2018; }
+.boot-lights { display: flex; gap: 6px; }.boot-lights i { width: 9px; height: 9px; border-radius: 50%; background: #d46e63; }.boot-lights i:nth-child(2) { background: #d5b264; }.boot-lights i:nth-child(3) { background: #67bc7b; }
+.boot-content { flex: 1; padding: clamp(22px, 5vw, 52px); }
+.boot-mark { margin-bottom: 30px; color: #e8ffe8; font-size: clamp(48px, 10vw, 86px); font-weight: 800; line-height: 1; letter-spacing: -.08em; text-shadow: 0 0 32px #69d99775; }.boot-mark span { color: #77e5a3; }.boot-mark small { display: block; margin-top: 15px; color: #76a989; font-size: 10px; font-weight: 400; letter-spacing: .32em; text-shadow: none; }
+.boot-log { min-height: 185px; color: #b0d7b6; font-size: clamp(11px, 1.8vw, 14px); }.boot-line { margin: 0 0 7px; animation: boot-line-in .28s steps(12) both; }.boot-line::before { content: "> "; color: #66d995; }.boot-line.ok::after { content: "  [ OK ]"; color: #7feaa8; }.boot-line strong { color: #e6ffe9; font-weight: 500; }
+.boot-command { display: flex; gap: 10px; align-items: center; margin-top: 16px; color: #dcf6dd; }.boot-command > span:first-child { color: #73dc9e; }.boot-cursor { width: 8px; height: 1.2em; background: #9af4b9; animation: boot-blink .75s steps(1) infinite; }
+.boot-footer { display: flex; justify-content: space-between; gap: 15px; padding: 14px 22px 8px; border-top: 1px solid #244a35; color: #9bd4ab; font-size: 11px; letter-spacing: .08em; }.boot-progress { height: 4px; background: #12291c; }.boot-progress i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #2f9060, #a5f7b8); box-shadow: 0 0 15px #79eea0; transition: width .5s ease; }
+.boot-skip { position: absolute; right: max(28px, calc((100vw - 820px) / 2)); bottom: max(20px, calc((100vh - min(560px, 70vh)) / 2 - 43px)); padding: 7px 10px; border: 0; background: transparent; color: #add7b5; font: inherit; font-size: 11px; cursor: pointer; }.boot-skip:hover, .boot-skip:focus-visible { color: #fff; text-decoration: underline; outline-color: #a5f7b8; }
+.boot-screen.boot-exit { animation: boot-fade .55s ease forwards; pointer-events: none; }
+@keyframes boot-blink { 50% { opacity: 0; } }@keyframes boot-scan { to { transform: translateY(8px); } }@keyframes boot-line-in { from { opacity: 0; transform: translateY(7px); } }@keyframes boot-fade { to { opacity: 0; transform: scale(1.025); } }
+@media (max-width: 600px) { .boot-screen { padding: 14px; }.boot-terminal { min-height: 480px; }.boot-content { padding: 28px 20px; }.boot-skip { right: 18px; bottom: 12px; }.boot-bar span:last-child { display: none; } }
+@media (prefers-reduced-motion: reduce) { .boot-noise, .boot-cursor, .boot-line, .boot-screen.boot-exit { animation: none; } }
+.boot-log { height: 185px; overflow: hidden; }
+.boot-command { min-height: 1.6em; flex-wrap: wrap; overflow-wrap: anywhere; }
